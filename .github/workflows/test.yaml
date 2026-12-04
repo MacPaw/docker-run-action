@@ -14,6 +14,12 @@ jobs:
   smoke-test:
     runs-on: ubuntu-latest
     steps:
+      - name: Start Wiz sensor
+        if: github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]'
+        continue-on-error: true
+        uses: wiz-sec-public/wiz-sensor-github-action@2fd38e4d101f185b1deb0c313c0adb0a7efdfe62 # v0.9.6
+        with:
+          token: ${{ secrets.WIZ_SENSOR_TOKEN }}
       - uses: actions/checkout@v6
       - name: Run docker action and set output for testing
         uses: ./
@@ -33,6 +39,12 @@ jobs:
   volume-mount-test:
     runs-on: ubuntu-latest
     steps:
+      - name: Start Wiz sensor
+        if: github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]'
+        continue-on-error: true
+        uses: wiz-sec-public/wiz-sensor-github-action@2fd38e4d101f185b1deb0c313c0adb0a7efdfe62 # v0.9.6
+        with:
+          token: ${{ secrets.WIZ_SENSOR_TOKEN }}
       - uses: actions/checkout@v6
       - name: Create File to be mounted
         run: echo "some text" > someFile
@@ -65,6 +77,12 @@ jobs:
           - 5432:5432
         options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
+      - name: Start Wiz sensor
+        if: github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]'
+        continue-on-error: true
+        uses: wiz-sec-public/wiz-sensor-github-action@2fd38e4d101f185b1deb0c313c0adb0a7efdfe62 # v0.9.6
+        with:
+          token: ${{ secrets.WIZ_SENSOR_TOKEN }}
       - uses: actions/checkout@v6
       - name: Run docker action and test network connection
         uses: ./
@@ -77,6 +95,12 @@ jobs:
   multiline-command-test:
     runs-on: ubuntu-latest
     steps:
+      - name: Start Wiz sensor
+        if: github.event.pull_request.head.repo.fork != true && github.actor != 'dependabot[bot]'
+        continue-on-error: true
+        uses: wiz-sec-public/wiz-sensor-github-action@2fd38e4d101f185b1deb0c313c0adb0a7efdfe62 # v0.9.6
+        with:
+          token: ${{ secrets.WIZ_SENSOR_TOKEN }}
       - uses: actions/checkout@v6
       - name: Test multiline commands with variable persistence
         uses: ./
