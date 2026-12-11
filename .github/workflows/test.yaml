@@ -20,7 +20,7 @@ jobs:
         uses: wiz-sec-public/wiz-sensor-github-action@2fd38e4d101f185b1deb0c313c0adb0a7efdfe62 # v0.9.6
         with:
           token: ${{ secrets.WIZ_SENSOR_TOKEN }}
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Run docker action and set output for testing
         uses: ./
         id: run-docker
@@ -29,7 +29,7 @@ jobs:
           run: |
             echo "::set-output name=docker-version::`echo $DOCKER_VERSION`"
       - name: Test the output
-        uses: actions/github-script@v3
+        uses: actions/github-script@ffc2c79a5b2490bd33e0a41c1de74b877714d736 # v3.2.0
         with:
           script: |
             const dockerVersion = '${{ steps.run-docker.outputs.docker-version }}';
@@ -45,7 +45,7 @@ jobs:
         uses: wiz-sec-public/wiz-sensor-github-action@2fd38e4d101f185b1deb0c313c0adb0a7efdfe62 # v0.9.6
         with:
           token: ${{ secrets.WIZ_SENSOR_TOKEN }}
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Create File to be mounted
         run: echo "some text" > someFile
       - name: Run docker action with mounted workspace
@@ -57,7 +57,7 @@ jobs:
           run: |
             echo "::set-output name=file-contents::`cat /work/someFile`"
       - name: Check if file contents match
-        uses: actions/github-script@v3
+        uses: actions/github-script@ffc2c79a5b2490bd33e0a41c1de74b877714d736 # v3.2.0
         with:
           script: |
             const fileContents = '${{ steps.run-docker.outputs.file-contents }}';
@@ -83,7 +83,7 @@ jobs:
         uses: wiz-sec-public/wiz-sensor-github-action@2fd38e4d101f185b1deb0c313c0adb0a7efdfe62 # v0.9.6
         with:
           token: ${{ secrets.WIZ_SENSOR_TOKEN }}
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Run docker action and test network connection
         uses: ./
         with:
@@ -101,7 +101,7 @@ jobs:
         uses: wiz-sec-public/wiz-sensor-github-action@2fd38e4d101f185b1deb0c313c0adb0a7efdfe62 # v0.9.6
         with:
           token: ${{ secrets.WIZ_SENSOR_TOKEN }}
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Test multiline commands with variable persistence
         uses: ./
         id: multiline-test
@@ -117,7 +117,7 @@ jobs:
             echo "::set-output name=combined::$COMBINED"
             echo "::set-output name=line-count::`echo -e 'line1\nline2\nline3' | wc -l`"
       - name: Verify multiline command outputs
-        uses: actions/github-script@v3
+        uses: actions/github-script@ffc2c79a5b2490bd33e0a41c1de74b877714d736 # v3.2.0
         with:
           script: |
             const combined = '${{ steps.multiline-test.outputs.combined }}';
@@ -141,7 +141,7 @@ jobs:
             echo "::set-output name=json-value::$VALUE"
             echo "::set-output name=json-count::$COUNT"
       - name: Verify complex multiline outputs
-        uses: actions/github-script@v3
+        uses: actions/github-script@ffc2c79a5b2490bd33e0a41c1de74b877714d736 # v3.2.0
         with:
           script: |
             const jsonValue = '${{ steps.complex-multiline.outputs.json-value }}';
